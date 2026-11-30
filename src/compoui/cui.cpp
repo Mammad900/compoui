@@ -19,6 +19,7 @@ Context::Context(uint w, uint h, ElementPtr root)
     : Context(w, h, Factories::Layer(root)) {}
 Context::Context(uint w, uint h, std::shared_ptr<Misc::Layer> root) 
     : windowSize(w, h), root(root), lastFrame(std::chrono::steady_clock::now()) {
+    ctx = this;
 
     // A unit quad. x/y/w/h are applied through the model matrix.
     constexpr float vertices[] = {0.0f, 0.0f, 1.0f, 0.0f,
@@ -42,6 +43,10 @@ Context::Context(uint w, uint h, std::shared_ptr<Misc::Layer> root)
         GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, // RGB
         GL_ONE, GL_ONE_MINUS_SRC_ALPHA    // alpha
     );
+
+    if(!mainFBO) {
+        mainFBO = std::make_shared<FBO>();
+    }
 }
 
 void Context::resize(uint w, uint h) {
