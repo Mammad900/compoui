@@ -122,6 +122,7 @@ void CUI::Primitive::Text::updateGeometry() {
     totalSize = {currentPos.x, font->lineHeight};
 
     /* Upload vertex buffer */
+    glBindVertexArray(vao);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glBufferData(GL_ARRAY_BUFFER,
                     vertices.size() * sizeof(Vertex),
@@ -134,6 +135,7 @@ void CUI::Primitive::Text::updateGeometry() {
                     indices.size() * sizeof(unsigned int),
                     indices.data(),
                     GL_DYNAMIC_DRAW);
+    glBindVertexArray(0);
 
     indexCount = static_cast<unsigned int>(indices.size());
 }
