@@ -1,6 +1,9 @@
+#pragma once
+
 #include "../../cui.hpp"
 #include "../../value/value.hpp"
 #include <memory>
+
 namespace CUI::Layout {
     // Conditionally renders its child.
     // Natural size is that of its child.

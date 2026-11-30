@@ -1,8 +1,8 @@
 #pragma once
 #include "../cui.hpp"
 #include "../filter/filter.hpp"
-#include "fbo.hpp"
-#include "filter/identity.hpp"
+#include "../fbo.hpp"
+#include "../filter/identity.hpp"
 #include <cstddef>
 #include <memory>
 #include <vector>

@@ -1,5 +1,5 @@
 #include "border.hpp"
-#include "util/shader.hpp"
+#include "../../util/shader.hpp"
 #include <memory>
 
 const char* CUI::Primitive::Border::fragmentSource = R"(
