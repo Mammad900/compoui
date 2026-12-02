@@ -1,5 +1,6 @@
 #pragma once
 
+#include <functional>
 #include <memory>
 
 namespace CUI {
@@ -30,6 +31,17 @@ namespace CUI {
                 return *value;
             }
         };
+    
+        template<typename T>
+        class LambdaValue : public Value<T> {
+        public:
+            std::function<T()> value;
+            T lastValue;
+            LambdaValue(std::function<T()> value) : value(value) {}
+            const T& get() override {
+                return lastValue = value();
+            }
+        };
     }
 
     namespace Factories {
@@ -41,6 +53,11 @@ namespace CUI {
         template<typename T>
         inline std::shared_ptr<Value::ReferenceValue<T>> ReferenceValue(T* value) {
             return std::make_shared<Value::ReferenceValue<T>>(value);
+        }
+
+        template<typename T>
+        inline std::shared_ptr<Value::LambdaValue<T>> LambdaValue(std::function<T()> value) {
+            return std::make_shared<Value::LambdaValue<T>>(value);
         }
     }
 
