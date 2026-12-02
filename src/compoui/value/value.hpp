@@ -101,6 +101,18 @@ namespace CUI {
                 return lastVal = a.get() * (1.f - t) + b.get() * t;
             }
         };
+
+
+        template<typename T>
+        class ConditionalValue : public Value<T> {
+        public:
+            Val<T> whenTrue, whenFalse;
+            Val<bool> cond;
+            ConditionalValue(Val<T> whenTrue, Val<T> whenFalse, Val<bool> cond) : whenTrue(whenTrue), whenFalse(whenFalse), cond(cond) {}
+            const T& get() override {
+                return cond.get() ? whenTrue.get() : whenFalse.get();
+            }
+        };
     }
 
     namespace Factories {
@@ -111,6 +123,10 @@ namespace CUI {
         template<typename T>
         inline std::shared_ptr<Value::LerpValue2<T>> LerpValue2(Val<T> a, Val<T> b, Val<float> t) {
             return std::make_shared<Value::LerpValue2<T>>(a, b, t);
+        }
+        template<typename T>
+        inline std::shared_ptr<Value::ConditionalValue<T>> ConditionalValue(Val<bool> cond, Val<T> whenTrue, Val<T> whenFalse) {
+            return std::make_shared<Value::ConditionalValue<T>>(whenTrue, whenFalse, cond);
         }
     }
 }
