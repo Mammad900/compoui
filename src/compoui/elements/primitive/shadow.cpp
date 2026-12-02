@@ -11,6 +11,7 @@ const char* CUI::Primitive::Shadow::fragmentSource = R"(
     layout(location = 3) uniform float uShrink;
     layout(location = 4) uniform float uBlur;
     layout(location = 5) uniform float uGrow;
+    layout(location = 6) uniform bool uFillInside;
 
     in vec2 vLocalUV;
     in vec2 vLocalPixel;
@@ -20,8 +21,9 @@ const char* CUI::Primitive::Shadow::fragmentSource = R"(
     float sdf();
 
     void main() {
-        float d = sdf() - uGrow;
-        outColor = vec4(uColor.rgb, uColor.a * (1.0 - smoothstep(-uBlur, uBlur, d)));
+        float d = sdf();
+        if (d < 0 && !uFillInside) discard;
+        outColor = vec4(uColor.rgb, uColor.a * (1.0 - smoothstep(-uBlur, uBlur, d - uGrow)));
     }
 )";
 
@@ -30,9 +32,10 @@ CUI::Primitive::Shadow::Shadow(
     Val<Color> color,
     Val<Vec2> shift,
     Val<float> blur,
-    Val<float> grow
+    Val<float> grow,
+    bool fillInside
 ) 
-    : ShapePrimitive(shape, fragmentSource), color(color), shift(shift), blur(blur), grow(grow) { }
+    : ShapePrimitive(shape, fragmentSource), color(color), shift(shift), blur(blur), grow(grow), fillInside(fillInside) { }
 
 void CUI::Primitive::Shadow::draw(Rect rect) {
     rect.pos += shift.get();

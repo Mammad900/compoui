@@ -3,7 +3,7 @@
 #include "../../cui.hpp"
 #include "../../color.hpp"
 #include "shape.hpp"
-#include "value/value.hpp"
+#include "../../value/value.hpp"
 #include <memory>
 
 namespace CUI::Primitive {
@@ -18,7 +18,8 @@ namespace CUI::Primitive {
             Val<Color> color,
             Val<Vec2> shift,
             Val<float> blur,
-            Val<float> grow
+            Val<float> grow,
+            bool fillInside
         );
 
         Vec2 naturalSize(Vec2 availableSpace) override {
@@ -32,6 +33,7 @@ namespace CUI::Primitive {
         Val<Vec2> shift;
         Val<float> blur;
         Val<float> grow;
+        bool fillInside;
     };
 }
 
@@ -43,8 +45,9 @@ namespace CUI::Factories {
         Val<Color> color,
         Val<Vec2> shift,
         Val<float> blur,
-        Val<float> grow = 0
+        Val<float> grow = 0,
+        bool fillInside = true
     ) {
-        return std::make_shared<CUI::Primitive::Shadow>(shape, color, shift, blur, grow);
+        return std::make_shared<CUI::Primitive::Shadow>(shape, color, shift, blur, grow, fillInside);
     }
 }
