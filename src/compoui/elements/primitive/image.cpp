@@ -24,7 +24,7 @@ const char* CUI::Primitive::Image::fragmentSource = R"(
     }
 )";
 
-CUI::Primitive::Image::Image(std::shared_ptr<Texture> texture, Val<Vec2> size, Val<Color> color)
+CUI::Primitive::Image::Image(Val<std::shared_ptr<Texture>> texture, Val<Vec2> size, Val<Color> color)
     : Primitive(program, fragmentSource), texture(texture), size(size), color(color) { }
 
 void CUI::Primitive::Image::setDerivedUniforms(CUI::Rect rect) {

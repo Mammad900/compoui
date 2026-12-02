@@ -16,7 +16,7 @@ namespace CUI::Primitive {
         static const char* fragmentSource;
 
     public:
-        Image(std::shared_ptr<Texture> texture, Val<Vec2> size = Vec2{0,0}, Val<Color> color = Color::white);
+        Image(Val<std::shared_ptr<Texture>> texture, Val<Vec2> size = Vec2{0,0}, Val<Color> color = Color::white);
 
         Vec2 naturalSize(Vec2 availableSpace) override;
 
@@ -36,7 +36,7 @@ namespace CUI::Factories {
     /// Fills the rect and stretches.
     /// @param size natural size
     /// @param color multiply the image colors by this color
-    inline std::shared_ptr<CUI::Primitive::Image> Image(std::shared_ptr<Texture> texture, Val<Vec2> size, Val<Color> color = Color::white) {
+    inline std::shared_ptr<CUI::Primitive::Image> Image(Val<std::shared_ptr<Texture>> texture, Val<Vec2> size, Val<Color> color = Color::white) {
         return std::make_shared<CUI::Primitive::Image>(texture, size, color);
     }
 
@@ -44,14 +44,14 @@ namespace CUI::Factories {
     /// Natural size is its pixel resolution.
     /// Fills the rect and stretches.
     /// @param color multiply the image colors by this color
-    inline std::shared_ptr<CUI::Primitive::Image> Image(std::shared_ptr<Texture> texture, Val<Color> color) {
-        return std::make_shared<CUI::Primitive::Image>(texture, texture->size, color);
+    inline std::shared_ptr<CUI::Primitive::Image> Image(Val<std::shared_ptr<Texture>> texture, Val<Color> color) {
+        return std::make_shared<CUI::Primitive::Image>(texture, texture.get()->size, color);
     }
 
     /// Renders a Texture.
     /// Natural size is its pixel resolution.
     /// Fills the rect and stretches.
-    inline std::shared_ptr<CUI::Primitive::Image> Image(std::shared_ptr<Texture> texture) {
-        return std::make_shared<CUI::Primitive::Image>(texture, texture->size, Color::white);
+    inline std::shared_ptr<CUI::Primitive::Image> Image(Val<std::shared_ptr<Texture>> texture) {
+        return std::make_shared<CUI::Primitive::Image>(texture, texture.get()->size, Color::white);
     }
 }
