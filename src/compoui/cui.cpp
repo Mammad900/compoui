@@ -82,8 +82,14 @@ void Context::draw() {
 }
 
 void Context::display() {
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    pasteFBO(mainFBO);
+    glBlitNamedFramebuffer(
+        mainFBO->fbo,
+        0,
+        0, 0, windowSize.x, windowSize.y,
+        0, 0, windowSize.x, windowSize.y,
+        GL_COLOR_BUFFER_BIT,
+        GL_NEAREST
+    );
 }
 
 void Context::mouseEvent(MouseEvent event) {
@@ -202,22 +208,6 @@ void Context::setClip(std::optional<Rect> rect) {
     } else {
         glDisable(GL_SCISSOR_TEST);
     }
-}
-
-void Context::pasteFBO(std::shared_ptr<FBO> &src) {
-    static std::shared_ptr<Texture> texture;
-    if(!texture) texture = std::make_shared<Texture>(Vec2{0,0}, 0);
-    static std::shared_ptr<Primitive::Image> img;
-    if(!img) img = Factories::Image(texture);
-
-    texture->id = src->tex;
-    img->draw({{0,windowSize.y}, windowSize * Vec2{1, -1}});
-    texture->id = 0; // avoid image deletion
-
-    glBlendFuncSeparate(
-        GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, // RGB
-        GL_ONE, GL_ONE_MINUS_SRC_ALPHA    // alpha
-    );
 }
 
 void Context::activateFBO(std::shared_ptr<FBO> &fbo, bool clear) {

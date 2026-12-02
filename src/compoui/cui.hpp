@@ -73,9 +73,6 @@ namespace CUI {
         // Present the main framebuffer to the window. Alternatively, present it yourself by using `mainFBO`.
         void display();
 
-        // [advanced] Paste the contents of the given framebuffer to the currently bound framebuffer
-        void pasteFBO(std::shared_ptr<FBO> &fbo);
-
         // [advanced] Activate a framebuffer and optionally clear it
         void activateFBO(std::shared_ptr<FBO> &fbo, bool clear = false);
 
