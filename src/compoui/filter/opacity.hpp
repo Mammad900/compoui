@@ -1,6 +1,6 @@
 #pragma once
 #include "filter.hpp"
-#include "value/value.hpp"
+#include "../value/value.hpp"
 #include <memory>
 
 namespace CUI::Filter {

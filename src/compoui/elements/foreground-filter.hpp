@@ -1,7 +1,7 @@
 #pragma once
 #include "../cui.hpp"
 #include "../filter/filter.hpp"
-#include "fbo.hpp"
+#include "../fbo.hpp"
 #include <cstddef>
 #include <memory>
 #include <vector>
