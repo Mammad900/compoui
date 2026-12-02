@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../../cui.hpp"
-#include "value/value.hpp"
+#include "../../value/value.hpp"
 #include <cmath>
 #include <memory>
 #include <vector>

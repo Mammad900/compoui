@@ -1,7 +1,7 @@
 #pragma once
 
-#include "cui.hpp"
-#include "value/value.hpp"
+#include "../../cui.hpp"
+#include "../../value/value.hpp"
 #include <memory>
 
 namespace CUI::Layout {

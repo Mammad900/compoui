@@ -1,6 +1,6 @@
 #include "image.hpp"
-#include "cui.hpp"
-#include "util/shader.hpp"
+#include "../../cui.hpp"
+#include "../../util/shader.hpp"
 #include <algorithm>
 #include <memory>
 

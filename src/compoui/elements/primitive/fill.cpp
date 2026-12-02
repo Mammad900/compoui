@@ -1,5 +1,5 @@
 #include "fill.hpp"
-#include "util/shader.hpp"
+#include "../../util/shader.hpp"
 
 unsigned int CUI::Primitive::Fill::program = 0;
 const char* CUI::Primitive::Fill::fragmentSource = R"(

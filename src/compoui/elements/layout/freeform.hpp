@@ -2,7 +2,7 @@
 #include "../../cui.hpp"
 #include "../../util/size-fallback.hpp"
 #include "../../rect.hpp"
-#include "value/value.hpp"
+#include "../../value/value.hpp"
 #include <vector>
 
 namespace CUI::Layout {

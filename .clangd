@@ -1,4 +1,9 @@
 CompileFlags:
   CompilationDatabase: builddir
+  Add:
+    - -I.
+    - -Isubprojects/compoui/src
+    - -Isubprojects/SFML-3.0.2/include
+    - -std=c++23
 Documentation:
   CommentFormat: Doxygen
