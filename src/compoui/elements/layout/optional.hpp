@@ -6,7 +6,7 @@
 
 namespace CUI::Layout {
     // Conditionally renders its child.
-    // Natural size is that of its child.
+    // Natural size is that of its child, even when not visible .
     class Optional : public Element {
     public:
         // The element to possibly render
@@ -24,7 +24,7 @@ namespace CUI::Layout {
                 child->draw(rect);
         }
 
-        // Report natural size of the child unless mode is 'gone'.
+        // Report natural size of the child
         Vec2 naturalSize(Vec2 availableSpace) override {
             return child->naturalSize(availableSpace);
         }
