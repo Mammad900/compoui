@@ -85,7 +85,7 @@ namespace CUI {
         void postEvents();
 
         // Time between this frame and the last, in seconds
-        float deltaTime;
+        float deltaTime = 0;
 
         // [advanced] Sets the current clip boundary. Used by the Clip element
         void setClip(std::optional<Rect> rect);
