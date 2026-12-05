@@ -49,6 +49,7 @@ CUI::Primitive::Text::Text(Val<std::shared_ptr<Font>> font, Val<std::string> tex
     glUseProgram(program);
 
     updateGeometry();      // build initial geometry
+    lastFont = font.get();
 }
 
 CUI::Primitive::Text::~Text() {
@@ -57,9 +58,24 @@ CUI::Primitive::Text::~Text() {
     if (ebo) glDeleteBuffers(1, &ebo);
 }
 
+CUI::Vec2 CUI::Primitive::Text::naturalSize(Vec2 availableSpace) {
+    auto font = this->font.get();
+    if(font != lastFont.lock()) {
+        updateGeometry();
+        lastFont = font;
+    }
+
+    return totalSize;
+}
+
 void CUI::Primitive::Text::draw(Rect rect) {
     Color color = this->color.get();
     auto font = this->font.get();
+
+    if(font != lastFont.lock()) {
+        updateGeometry();
+        lastFont = font;
+    }
 
     glUseProgram(program);
 

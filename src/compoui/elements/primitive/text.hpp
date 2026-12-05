@@ -30,15 +30,14 @@ namespace CUI::Primitive {
             updateGeometry();
         }
 
-        Vec2 naturalSize(Vec2 availableSpace) override {
-            return totalSize;
-        }
+        Vec2 naturalSize(Vec2 availableSpace) override;
 
     private:
         static int program;
         static const char *fragSource;
         unsigned int vao, vbo, ebo, indexCount = 0;
         Vec2 totalSize;
+        std::weak_ptr<Font> lastFont;
         void updateGeometry();
     };
 }
