@@ -93,6 +93,8 @@ GLuint createGaussianWeightsTexture(float sigma, int radius) {
 }
 
 std::vector<CUI::Filter::Step> CUI::Filter::Blur::getSteps() {
+    float sigma = this->sigma.get();
+
     int radius = std::max(1, (int)std::ceil(sigma * 3.0f));
 
     if(sigma != lastSigma) {
@@ -100,6 +102,7 @@ std::vector<CUI::Filter::Step> CUI::Filter::Blur::getSteps() {
             glDeleteTextures(1, &weightsTex);
 
         weightsTex = createGaussianWeightsTexture(sigma, radius);
+        lastSigma = sigma;
     }
 
     return {
