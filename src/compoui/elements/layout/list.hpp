@@ -14,7 +14,7 @@ namespace CUI::Layout {
         Val<float> gap;
         Orientation orientation;
 
-        List(std::vector<ElementPtr> children, float gap = 0, Orientation orientation = vertical) 
+        List(std::vector<ElementPtr> children, Val<float> gap = 0, Orientation orientation = vertical) 
             : children(children), gap(gap), orientation(orientation) {}
 
         Vec2 naturalSize(Vec2 availableSpace) override {
@@ -74,7 +74,7 @@ namespace CUI::Factories {
     /// Places children in a straight line, with a gap between them.
     /// @param gap The spacing between two adjacent children
     /// @param orientation The axis to place children
-    inline std::shared_ptr<Layout::List> List(float gap, Orientation orientation, std::vector<ElementPtr> children) {
+    inline std::shared_ptr<Layout::List> List(Val<float> gap, Orientation orientation, std::vector<ElementPtr> children) {
         return std::make_shared<Layout::List>(children, gap, orientation);
     }
 
@@ -86,7 +86,7 @@ namespace CUI::Factories {
 
     /// Places children in a straight vertical line, with a gap between them.
     /// @param gap The spacing between two adjacent children
-    inline std::shared_ptr<Layout::List> List(float gap, std::vector<ElementPtr> children) {
+    inline std::shared_ptr<Layout::List> List(Val<float> gap, std::vector<ElementPtr> children) {
         return std::make_shared<Layout::List>(children, gap);
     }
 
