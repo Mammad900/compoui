@@ -16,7 +16,7 @@ const char* CUI::Primitive::Text::fragSource = R"(
 
 int CUI::Primitive::Text::program = 0;
 
-CUI::Primitive::Text::Text(Val<std::shared_ptr<Font>> font, Val<std::string> text, Val<Color> color) :
+CUI::Primitive::Text::Text(Val<std::shared_ptr<Font>> font, std::string text, Val<Color> color) :
             font(font), text(text), color(color)
 {
     if(program == 0)
@@ -111,7 +111,7 @@ void CUI::Primitive::Text::updateGeometry() {
     float baseline = (font->lineHeight - (font->ascender - font->descender)) / 2.0f + font->ascender;
     Vec2 currentPos{0,baseline};
 
-    for (char c : text.get()) {
+    for (char c : text) {
         Font::CharInfo glyph = font->get(c);
         Rect uv = glyph.uv;
         Rect pos = {
@@ -154,4 +154,27 @@ void CUI::Primitive::Text::updateGeometry() {
     glBindVertexArray(0);
 
     indexCount = static_cast<unsigned int>(indices.size());
+}
+
+CUI::Primitive::DynamicText::DynamicText(Val<std::shared_ptr<Font>> font, Val<std::string> text, Val<Color> color)
+    : Text(font, text.get(), color), text(text) {}
+
+CUI::Vec2 CUI::Primitive::DynamicText::naturalSize(Vec2 availableSpace) {
+    auto text = this->text.get();
+    if(text != Text::text) {
+        Text::text = text;
+        updateGeometry();
+    }
+
+    return Text::naturalSize(availableSpace);
+}
+
+void CUI::Primitive::DynamicText::draw(CUI::Rect rect) {
+    auto text = this->text.get();
+    if(text != Text::text) {
+        Text::text = text;
+        updateGeometry();
+    }
+
+    Text::draw(rect);
 }
