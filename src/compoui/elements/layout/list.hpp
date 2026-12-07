@@ -13,9 +13,10 @@ namespace CUI::Layout {
         std::vector<ElementPtr> children;
         Val<float> gap;
         Orientation orientation;
+        bool expand;
 
-        List(std::vector<ElementPtr> children, Val<float> gap = 0, Orientation orientation = vertical) 
-            : children(children), gap(gap), orientation(orientation) {}
+        List(std::vector<ElementPtr> children, Val<float> gap = 0, Orientation orientation = vertical, bool expand = false) 
+            : children(children), gap(gap), orientation(orientation), expand(expand) {}
 
         Vec2 naturalSize(Vec2 availableSpace) override {
             float gap = this->gap.get();
@@ -45,8 +46,10 @@ namespace CUI::Layout {
 
             if(orientation == vertical) {
                 float y = 0;
+                float childHeight = expand ? (rect.size.y + gap) / children.size() - gap : 0;
+
                 for (auto &child : children) {
-                    float height = child->naturalSize({INFINITY, rect.size.x}).y;
+                    float height = expand ? childHeight : child->naturalSize({INFINITY, rect.size.x}).y;
                     Rect childRect{
                         Vec2{0, y} + rect.pos, 
                         {rect.size.x, height}
@@ -54,10 +57,13 @@ namespace CUI::Layout {
                     child->draw(childRect);
                     y += height + gap;
                 }
-            } else {
+            } 
+            else {
                 float x = 0;
+                float childWidth = expand ? (rect.size.x + gap) / children.size() - gap : NAN;
+
                 for (auto &child : children) {
-                    float width = child->naturalSize({rect.size.y, INFINITY}).x;
+                    float width = expand ? childWidth : child->naturalSize({rect.size.y, INFINITY}).x;
                     Rect childRect{
                         Vec2{ x, 0 } + rect.pos,
                         {width, rect.size.y}
@@ -71,6 +77,14 @@ namespace CUI::Layout {
 }
 
 namespace CUI::Factories {
+    /// Places children in a straight line, with a gap between them.
+    /// @param gap The spacing between two adjacent children
+    /// @param orientation The axis to place children
+    /// @param expand Whether children should equally fill available space in the list axis, instead of taking their natural size.
+    inline std::shared_ptr<Layout::List> List(Val<float> gap, Orientation orientation, bool expand, std::vector<ElementPtr> children) {
+        return std::make_shared<Layout::List>(children, gap, orientation, expand);
+    }
+
     /// Places children in a straight line, with a gap between them.
     /// @param gap The spacing between two adjacent children
     /// @param orientation The axis to place children
