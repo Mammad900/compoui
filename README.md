@@ -25,6 +25,7 @@ As my friend calls it:
 - **Primitives**
   - **Fill**: Draw a background color
   - **Border**: Draw a border (and optionally a background) based on a shape
+  - **ShapeFill**: Draw a background color based on a shape
   - **Image**
   - **Text**
   - **Shadow**: Drop shadow based on a shape
@@ -37,6 +38,7 @@ As my friend calls it:
   - Fixed value
   - Reference to a variable
   - Interpolation
+  - A lambda function
 
 ## Architecture
 
