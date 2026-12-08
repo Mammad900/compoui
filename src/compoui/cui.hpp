@@ -61,8 +61,8 @@ namespace CUI {
         Color background = Color::transparent;
         
         // Create GUI context with given window size and root element.
-        Context(uint w, uint h, std::shared_ptr<Misc::Layer> root);
-        Context(uint w, uint h, ElementPtr root);
+        Context(unsigned int w, unsigned int h, std::shared_ptr<Misc::Layer> root);
+        Context(unsigned int w, unsigned int h, ElementPtr root);
 
         // Resize window. Must not be called during draw()
         void resize(unsigned int w, unsigned int h);
@@ -120,4 +120,3 @@ namespace CUI {
     // Is thread local.
     extern thread_local Context* ctx;
 }
-

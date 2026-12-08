@@ -15,9 +15,9 @@ using namespace CUI;
 
 thread_local Context* CUI::ctx = nullptr;
 
-Context::Context(uint w, uint h, ElementPtr root) 
+Context::Context(unsigned int w, unsigned int h, ElementPtr root) 
     : Context(w, h, Factories::Layer(root)) {}
-Context::Context(uint w, uint h, std::shared_ptr<Misc::Layer> root) 
+Context::Context(unsigned int w, unsigned int h, std::shared_ptr<Misc::Layer> root) 
     : windowSize(w, h), root(root), lastFrame(std::chrono::steady_clock::now()) {
     ctx = this;
 
@@ -49,7 +49,7 @@ Context::Context(uint w, uint h, std::shared_ptr<Misc::Layer> root)
     }
 }
 
-void Context::resize(uint w, uint h) {
+void Context::resize(unsigned int w, unsigned int h) {
     windowSize = Vec2(w, h);
     glViewport(0, 0, static_cast<GLsizei>(w), static_cast<GLsizei>(h));
 
